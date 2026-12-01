@@ -3,10 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// ==========================================
-// DOUBLY LINKED LIST
-// ==========================================
-
+//doubly linked list
 struct Song {
     char title[100];
     char artist[100];
@@ -15,10 +12,7 @@ struct Song {
     struct Song *next;
 };
 
-// ==========================================
-// CIRCULAR LINKED LIST
-// ==========================================
-
+//circular linked list
 struct CircularSong {
     char title[100];
     char artist[100];
@@ -36,10 +30,7 @@ struct CircularSong *cTail = NULL;
 
 int songCount = 0;
 
-// ==========================================
-// INPUT FUNCTION
-// ==========================================
-
+//input functions
 void readLine(char prompt[], char text[], int size) {
     printf("%s", prompt);
 
@@ -48,10 +39,7 @@ void readLine(char prompt[], char text[], int size) {
     }
 }
 
-// ==========================================
-// ADD SONG TO CIRCULAR LINKED LIST
-// ==========================================
-
+// add songs to circular linked list
 void addToCircularList(char title[], char artist[]) {
 
     struct CircularSong *newNode;
@@ -78,10 +66,6 @@ void addToCircularList(char title[], char artist[]) {
         cTail->next = cHead;
     }
 }
-
-// ==========================================
-// ADD SONG
-// ==========================================
 
 void addSong() {
 
@@ -129,10 +113,6 @@ void addSong() {
     printf("\nSong added successfully!\n");
 }
 
-// ==========================================
-// DISPLAY PLAYLIST
-// ==========================================
-
 void displayPlaylist() {
 
     struct Song *temp = head;
@@ -156,10 +136,6 @@ void displayPlaylist() {
 
     printf("Total Songs: %d\n", songCount);
 }
-
-// ==========================================
-// SEARCH SONG
-// ==========================================
 
 void searchSong() {
 
@@ -189,10 +165,6 @@ void searchSong() {
         printf("\nSong not found!\n");
     }
 }
-
-// ==========================================
-// DELETE FROM CIRCULAR LINKED LIST
-// ==========================================
 
 void deleteFromCircularList(char title[]) {
 
@@ -237,10 +209,6 @@ void deleteFromCircularList(char title[]) {
 
     } while (temp != cHead);
 }
-
-// ==========================================
-// DELETE SONG
-// ==========================================
 
 void deleteSong() {
 
@@ -293,10 +261,6 @@ void deleteSong() {
     printf("\nSong deleted successfully!\n");
 }
 
-// ==========================================
-// PLAY NEXT SONG
-// ==========================================
-
 void playNextSong() {
 
     if (current == NULL) {
@@ -314,10 +278,6 @@ void playNextSong() {
         printf("\nYou have reached the last song!\n");
     }
 }
-
-// ==========================================
-// PLAY PREVIOUS SONG
-// ==========================================
 
 void playPreviousSong() {
 
@@ -337,9 +297,6 @@ void playPreviousSong() {
     }
 }
 
-// ==========================================
-// PLAY FIRST SONG
-// ==========================================
 
 void playFirstSong() {
 
@@ -354,10 +311,6 @@ void playFirstSong() {
            current->title, current->artist);
 }
 
-// ==========================================
-// PLAY LAST SONG
-// ==========================================
-
 void playLastSong() {
 
     if (tail == NULL) {
@@ -371,10 +324,7 @@ void playLastSong() {
            current->title, current->artist);
 }
 
-// ==========================================
-// REPEAT PLAYLIST USING CIRCULAR LINKED LIST
-// ==========================================
-
+//repeat playlist using circular linked list
 void repeatPlaylist() {
 
     struct CircularSong *temp;
@@ -401,10 +351,7 @@ void repeatPlaylist() {
     printf("The last song connects back to the first song.\n");
 }
 
-// ==========================================
-// FREE MEMORY
-// ==========================================
-
+//free memory
 void freeMemory() {
 
     struct Song *temp;
@@ -434,10 +381,6 @@ void freeMemory() {
     current = NULL;
     cTail = NULL;
 }
-
-// ==========================================
-// MAIN FUNCTION
-// ==========================================
 
 int main() {
 
@@ -473,7 +416,6 @@ int main() {
             continue;
         }
 
-        // Clear input buffer
         int ch;
         while ((ch = getchar()) != '\n' && ch != EOF);
 
