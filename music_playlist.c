@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-//doubly linked list
+//Doubly linked list
 struct Song {
     char title[100];
     char artist[100];
